@@ -1,5 +1,6 @@
 // Search and filter controls displayed above the journal list.
 import { Column, Host, Picker, TextInput, useNativeState } from '@expo/ui';
+import { Platform } from 'react-native';
 
 import type { DreamFilters as Filters } from '@/data/dream-repository';
 import { useTheme } from '@/hooks/use-theme';
@@ -27,7 +28,12 @@ export default function DreamFilters({ value, tags, onChange }: Props) {
     <Host
       matchContents={{ vertical: true }}
       colorScheme={theme.scheme}
-      style={{ width: '100%', padding: 16 }}>
+      style={{
+        width: '100%',
+        paddingHorizontal: 16,
+        paddingTop: Platform.OS === 'ios' ? 36 : 16,
+        paddingBottom: 16,
+      }}>
       <Column spacing={8} style={{ width: '100%' }}>
         <TextInput
           value={query}
