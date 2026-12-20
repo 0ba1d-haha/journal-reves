@@ -45,6 +45,32 @@ Les créations et modifications mettent les rêves et leurs tags à jour dans un
 
 Toutes les opérations SQL sont isolées dans le repository `dream-repository.ts`. Les écrans utilisent ses fonctions et ne construisent jamais de requêtes SQL. Les valeurs sont transmises comme paramètres, les tags sont dédupliqués par leur libellé normalisé et les créations/modifications sont réalisées dans des transactions SQLite.
 
+## Captures d’écran
+
+Captures réalisées sur iPhone, en mode clair et sombre.
+
+### Formulaire et journal
+
+![Formulaire de création en mode clair](./docs/captures/01-formulaire-clair.png)
+
+![Journal et filtres en mode clair](./docs/captures/02-journal-et-filtres.png)
+
+### Modification et suppression
+
+![Formulaire de modification prérempli](./docs/captures/03-modification.png)
+
+![Confirmation avant suppression](./docs/captures/04-confirmation-suppression.png)
+
+### Statistiques et mode sombre
+
+![Statistiques en mode clair](./docs/captures/05-statistiques-clair.png)
+
+![Formulaire en mode sombre](./docs/captures/06-formulaire-sombre.png)
+
+![Journal en mode sombre](./docs/captures/07-journal-sombre.png)
+
+![Statistiques en mode sombre](./docs/captures/08-statistiques-sombres.png)
+
 ## Vérification
 
 ```bash
