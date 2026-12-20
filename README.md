@@ -15,7 +15,7 @@ Scannez le QR code avec Expo Go ou lancez un émulateur Android.
 
 ## Architecture
 
-- `src/app` : routage Expo Router (onglets Nouveau rêve / Journal et écran dynamique `dream/[id]`).
+- `src/app` : routage Expo Router (onglets Nouveau rêve / Journal / Statistiques et écran dynamique `dream/[id]`).
 - `src/components` : formulaire, date, filtres, liste et conteneur d'écran.
 - `src/data/database.ts` : schéma SQLite et migrations.
 - `src/data/dream-repository.ts` : couche unique contenant toutes les requêtes SQL.
@@ -38,6 +38,7 @@ Les créations et modifications mettent les rêves et leurs tags à jour dans un
 - création, modification et suppression avec confirmation ;
 - recherche sans accents ni casse ;
 - filtres combinables par type, tonalité et tag ;
+- statistiques par type, tonalité, tags fréquents et évolution mensuelle des rêves lucides ;
 - thèmes clair et sombre.
 
 ## Choix techniques
@@ -51,4 +52,4 @@ npx tsc --noEmit
 npx expo lint
 ```
 
-Le projet ne réalise aucun bonus : statistiques, rappels, export, API externe et évolution du modèle ne sont pas ajoutés.
+Bonus réalisé : statistiques locales agrégées par SQLite. Les autres bonus (rappels, export/partage, API publique et évolution du modèle) ne sont pas ajoutés.

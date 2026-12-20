@@ -12,6 +12,10 @@ export default function TabsLayout() {
         <NativeTabs.Trigger.Label>Journal</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="book" md="auto_stories" />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="statistics">
+        <NativeTabs.Trigger.Label>Statistiques</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="chart.bar" md="bar_chart" />
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }

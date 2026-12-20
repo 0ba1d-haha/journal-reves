@@ -12,6 +12,14 @@ export type DreamFilters = {
   tagId?: string;
 };
 
+export type DreamStatistics = {
+  totalDreams: number;
+  byType: { value: DreamType; count: number }[];
+  byTone: { value: Tone; count: number }[];
+  topTags: { label: string; count: number }[];
+  byMonth: { month: string; total: number; lucid: number }[];
+};
+
 type DreamRow = {
   id: string;
   text: string;
@@ -123,6 +131,43 @@ export async function listTags(db: SQLiteDatabase): Promise<Tag[]> {
      INNER JOIN dream_tags dt ON dt.tag_id = t.id
      ORDER BY t.label COLLATE NOCASE ASC`,
   );
+}
+
+/** Returns the counts used by the statistics dashboard. */
+export async function getDreamStatistics(db: SQLiteDatabase): Promise<DreamStatistics> {
+  const [total, byType, byTone, topTags, byMonth] = await Promise.all([
+    db.getFirstAsync<{ count: number }>('SELECT COUNT(*) AS count FROM dreams'),
+    db.getAllAsync<DreamStatistics['byType'][number]>(
+      'SELECT type AS value, COUNT(*) AS count FROM dreams GROUP BY type ORDER BY count DESC',
+    ),
+    db.getAllAsync<DreamStatistics['byTone'][number]>(
+      'SELECT tone AS value, COUNT(*) AS count FROM dreams GROUP BY tone ORDER BY count DESC',
+    ),
+    db.getAllAsync<DreamStatistics['topTags'][number]>(
+      `SELECT t.label, COUNT(*) AS count
+       FROM tags t
+       INNER JOIN dream_tags dt ON dt.tag_id = t.id
+       GROUP BY t.id
+       ORDER BY count DESC, t.label COLLATE NOCASE ASC
+       LIMIT 5`,
+    ),
+    db.getAllAsync<DreamStatistics['byMonth'][number]>(
+      `SELECT substr(dream_date, 1, 7) AS month,
+              COUNT(*) AS total,
+              SUM(CASE WHEN type = 'lucide' THEN 1 ELSE 0 END) AS lucid
+       FROM dreams
+       GROUP BY month
+       ORDER BY month ASC`,
+    ),
+  ]);
+
+  return {
+    totalDreams: total?.count ?? 0,
+    byType,
+    byTone,
+    topTags,
+    byMonth,
+  };
 }
 
 export async function getDream(db: SQLiteDatabase, id: string): Promise<Dream | null> {
