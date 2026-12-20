@@ -25,15 +25,12 @@
     },
     "plugins": [
       "expo-router",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    },
-    "plugins": [
-      "expo-router",
-      "expo-sqlite"
-    ]
+    }
   }
 }
