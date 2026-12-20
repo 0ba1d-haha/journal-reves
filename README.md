@@ -39,3 +39,16 @@ Les créations et modifications mettent les rêves et leurs tags à jour dans un
 - recherche sans accents ni casse ;
 - filtres combinables par type, tonalité et tag ;
 - thèmes clair et sombre.
+
+## Choix techniques
+
+Toutes les opérations SQL sont isolées dans le repository `dream-repository.ts`. Les écrans utilisent ses fonctions et ne construisent jamais de requêtes SQL. Les valeurs sont transmises comme paramètres, les tags sont dédupliqués par leur libellé normalisé et les créations/modifications sont réalisées dans des transactions SQLite.
+
+## Vérification
+
+```bash
+npx tsc --noEmit
+npx expo lint
+```
+
+Le projet ne réalise aucun bonus : statistiques, rappels, export, API externe et évolution du modèle ne sont pas ajoutés.
